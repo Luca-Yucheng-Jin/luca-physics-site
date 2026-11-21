@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivation of the FLRW metric | Yucheng (Luca) Jin</title>
+<meta name="description" content="A derivation of the FLRW metric from spatial homogeneity and isotropy, including constant spatial curvature, regularity at the origin, and the usual radial-coordinate parametrisation.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Yucheng (Luca) Jin">
+<link rel="canonical" href="https://luca-yucheng-jin.github.io/luca-physics-site/blog/derivation-of-flrw-metric.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luca-yucheng-jin.github.io/luca-physics-site/blog/derivation-of-flrw-metric.html">
+<meta property="og:site_name" content="Luca Jin Physics">
+<meta property="og:title" content="Derivation of the FLRW metric | Yucheng (Luca) Jin">
+<meta property="og:description" content="A derivation of the FLRW metric from spatial homogeneity and isotropy, including constant spatial curvature, regularity at the origin, and the usual radial-coordinate parametrisation.">
+<meta property="og:image" content="https://luca-yucheng-jin.github.io/luca-physics-site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Derivation of the FLRW metric | Yucheng (Luca) Jin">
+<meta name="twitter:description" content="A derivation of the FLRW metric from spatial homogeneity and isotropy, including constant spatial curvature, regularity at the origin, and the usual radial-coordinate parametrisation.">
+<meta name="twitter:image" content="https://luca-yucheng-jin.github.io/luca-physics-site/og.png">
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+<link rel="stylesheet" href="../styles.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Derivation of the FLRW metric","description":"A derivation of the FLRW metric from spatial homogeneity and isotropy, including constant spatial curvature, regularity at the origin, and the usual radial-coordinate parametrisation.","datePublished":"2026-11-21","url":"https://luca-yucheng-jin.github.io/luca-physics-site/blog/derivation-of-flrw-metric.html","author":{"@type":"Person","@id":"https://luca-yucheng-jin.github.io/luca-physics-site/#person","name":"Yucheng (Luca) Jin"},"isPartOf":{"@type":"Blog","url":"https://luca-yucheng-jin.github.io/luca-physics-site/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Blog","item":"https://luca-yucheng-jin.github.io/luca-physics-site/blog.html"},{"@type":"ListItem","position":2,"name":"Derivation of the FLRW metric","item":"https://luca-yucheng-jin.github.io/luca-physics-site/blog/derivation-of-flrw-metric.html"}]}]}</script>
+
+<script src="../assets/theme.js"></script>
+<script src="../assets/font-size.js"></script>
+<script src="../assets/mathjax-config.js"></script>
+<script src="../assets/blog-math.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../assets/blog.css">
+</head>
+<body class="blog-page">
+<header class="topbar">
+  <a href=".././" class="topbar__brand">Luca Jin <small>Physics · Imperial</small></a>
+  <nav class="topbar__nav" aria-label="Primary navigation">
+    <a href=".././">Home</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../blog.html" class="is-active" aria-current="page">Blog</a>
+    <a href="mailto:luca.jin@outlook.com">Contact</a>
+    <button class="font-toggle" type="button" data-font-size="dec" aria-label="Decrease font size" title="Decrease font size">A<span class="font-toggle__small">−</span></button>
+    <button class="font-toggle" type="button" data-font-size="inc" aria-label="Increase font size" title="Increase font size">A<span class="font-toggle__large">+</span></button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </nav>
+</header><main class="note">
+  <div class="note__breadcrumb"><a href="../blog.html">Blog</a></div>
+  <h1 class="note__title">Derivation of the FLRW metric</h1>
+  <p class="note__subtitle"><time datetime="2026-11-21">21 November 2026</time></p>
+  <article class="note__body">
+    <p>I often find derivations of the FLRW metric confusing in one of two ways: they are either too mathematically heavy for me, as in Wald, or they assume a form of the metric without really explaining why. I want to provide a derivation that is comprehensive enough for my own understanding.</p>
+<p>In cosmology, we assume the universe is spatially homogeneous and isotropic. Spatial homogeneity means that there is a one-parameter family of three-dimensional spacelike submanifolds $\Sigma_t\subset M$ forming a foliation<sup id="fnref-1"><a href="#fn-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup> of spacetime, and that the spatial symmetries act transitively on each leaf: any point $p\in\Sigma_t$ can be mapped to any other point $q\in\Sigma_t$. Isotropy means that no spatial direction is preferred: for every $p\in\Sigma_t$, the isometries<sup id="fnref-2"><a href="#fn-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup> fixing $p$ act as the full rotation group $SO(3)$ on $T_p\Sigma_t$.</p>
+<p>We use the standard cosmological assumption that these symmetries come from a common group of spacetime isometries preserving each $\Sigma_t$. Thus, the symmetry concerns how the spatial slices fit together in spacetime, as well as the geometry within each slice. The derivation below is local and does not determine the global spatial topology.</p>
+<p>In general, the metric can be written as</p>
+<p>\[ds^2=g_{\mu\nu}(x)dx^\mu dx^\nu=g_{00}(t,\mathbf{x})dt^2+2g_{0i}(t,\mathbf{x})dt\,dx^i+g_{ij}(t,\mathbf{x})dx^i dx^j.\]</p>
+<p>Choose the spatial coordinates to remain constant along curves normal to the slices $\Sigma_t$. In these coordinates, $\partial_t$ is normal to the spatial coordinate vectors $\partial_i$, so</p>
+<p>\[g(\partial_i,\partial_t)=g_{0i}=0.\]</p>
+<p>This is a local coordinate choice. Homogeneity then makes the lapse spatially constant: the common spatial symmetries preserve the normal direction and relate any two points on a slice. Hence,</p>
+<p>\[g_{00}(t,\mathbf{x})=g_{00}(t,\mathbf{y})=-N(t)^2.\]</p>
+<p>At a reference time $t_0$, write $g_{ij}(t_0,\mathbf{x})=h_{ij}(\mathbf{x})$. Transport the spatial coordinates along the normal curves, so that the common symmetry group has the same spatial action at every time. In an $h$-orthonormal frame at any point, isotropy requires</p>
+<p>\[g_{ij}(t,\mathbf{x})=R^k{}_i R^l{}_j g_{kl}(t,\mathbf{x}),\qquad R\in SO(3).\]</p>
+<p>A symmetric bilinear form invariant under all rotations is proportional to the Euclidean inner product in that frame. Since $h_{ij}$ is the identity in the chosen frame, the invariant spatial metric at any time therefore has the form</p>
+<p>\[g_{ij}(t,\mathbf{x})=a(t,\mathbf{x})^2h_{ij}(\mathbf{x}).\]</p>
+<p>To impose homogeneity, let $\mathbf{y}=\phi(\mathbf{x})$ be the spatial action of one of the common isometries. Invariance of the metric gives</p>
+<p>\[\begin{aligned}g_{ij}(t,\mathbf{x})&amp;=\frac{\partial y^k}{\partial x^i}\frac{\partial y^l}{\partial x^j}g_{kl}(t,\mathbf{y})\\&amp;=a(t,\mathbf{y})^2\frac{\partial y^k}{\partial x^i}\frac{\partial y^l}{\partial x^j}h_{kl}(\mathbf{y}).\end{aligned}\]</p>
+<p>At $t_0$, the same isometry preserves the reference metric, so</p>
+<p>\[\frac{\partial y^k}{\partial x^i}\frac{\partial y^l}{\partial x^j}h_{kl}(\mathbf{y})=h_{ij}(\mathbf{x}).\]</p>
+<p>Comparing with $g_{ij}(t,\mathbf{x})=a(t,\mathbf{x})^2h_{ij}(\mathbf{x})$ gives $a(t,\mathbf{x})^2=a(t,\mathbf{y})^2$. Since the symmetries relate any two points on each slice, we can choose $a&gt;0$ and write $a=a(t)$.</p>
+<p>The metric is therefore</p>
+<p>\[ds^2=-N(t)^2dt^2+a(t)^2h_{ij}(\mathbf{x})dx^i dx^j.\]</p>
+<p>Define cosmic time by $d\tau=N(t)dt$. Renaming $\tau$ as $t$, we obtain</p>
+<p>\[ds^2=-dt^2+a(t)^2h_{ij}(\mathbf{x})dx^i dx^j.\]</p>
+<p>The Ricci tensor constructed from $h_{ij}$ inherits its spatial symmetries. Isotropy makes it proportional to $h_{ij}$, and homogeneity makes the proportionality factor constant:</p>
+<p>\[{}^{(3)}R_{ij}[h]=C h_{ij}.\]</p>
+<p>In three dimensions, the Weyl tensor vanishes identically, so the Ricci tensor determines the Riemann tensor. Substituting the Ricci tensor above into the three-dimensional curvature decomposition gives</p>
+<p>\[{}^{(3)}R_{ijkl}[h]=K\left(h_{ik}h_{jl}-h_{il}h_{jk}\right),\qquad K=\frac{C}{2}=\frac{{}^{(3)}R[h]}{6}.\]</p>
+<p>Here $K$ is the constant sectional curvature of the reference metric $h_{ij}$. The physical spatial metric is $a(t)^2h_{ij}$, whose scalar curvature is $6K/a(t)^2$.</p>
+<p>To find the reference metric explicitly, use geodesic polar coordinates about a regular origin. Let $\chi$ be radial proper distance. Gauss’s lemma makes the radial direction orthogonal to the constant-$\chi$ spheres, and rotational symmetry makes their metric proportional to the unit round-sphere metric. Thus, locally,</p>
+<p>\[ds_3^2=d\chi^2+S(\chi)^2d\Omega_2^2,\qquad d\Omega_2^2=d\theta^2+\sin^2\theta\,d\varphi^2.\]</p>
+<p>The radial and tangential sectional curvatures of this metric are $-S&#x27;&#x27;/S$ and $(1-S&#x27;^2)/S^2$, respectively. Setting both equal to $K$ gives</p>
+<p>\[-\frac{S&#x27;&#x27;}{S}=K,\qquad \frac{1-S&#x27;^2}{S^2}=K,\]</p>
+<p>or, equivalently,</p>
+<p>\[S&#x27;&#x27;+KS=0,\qquad S&#x27;^2+KS^2=1.\]</p>
+<p>The second relation is a first integral of the first. Indeed, $\frac{d}{d\chi}(S&#x27;^2+KS^2)=2S&#x27;(S&#x27;&#x27;+KS)=0$, so integrating the first equation gives $S&#x27;^2+KS^2=C_0$. At a smooth origin, small spheres have the Euclidean leading-order geometry, which requires $S(0)=0$ and $S&#x27;(0)=1$ when $\chi$ increases outwards. These conditions fix $C_0=1$.</p>
+<p>The solution is</p>
+<p>\[S_K(\chi)=\begin{cases}\dfrac{\sin(\sqrt{K}\chi)}{\sqrt{K}},&amp;K&gt;0,\\[8pt]\chi,&amp;K=0,\\[8pt]\dfrac{\sinh(\sqrt{-K}\chi)}{\sqrt{-K}},&amp;K&lt;0.\end{cases}\]</p>
+<p>We have therefore obtained the FLRW metric in geodesic polar coordinates:</p>
+<p>\[ds^2=-dt^2+a(t)^2\left[d\chi^2+S_K(\chi)^2d\Omega_2^2\right].\]</p>
+<p>For completeness, we can recover the usual radial-coordinate parametrisation by defining $r=S_K(\chi)$. Since $S_K&#x27;^2=1-KS_K^2$, we have</p>
+<p>\[dr=S_K&#x27;(\chi)d\chi,\qquad d\chi^2=\frac{dr^2}{1-Kr^2},\]</p>
+<p>where the coordinate change is invertible. The metric becomes</p>
+<p>\[\boxed{ds^2=-dt^2+a(t)^2\left[\frac{dr^2}{1-Kr^2}+r^2\left(d\theta^2+\sin^2\theta\,d\varphi^2\right)\right].}\]</p>
+<p>For $K\ne0$, define $\widetilde r=\sqrt{|K|}r$, $\widetilde a(t)=a(t)/\sqrt{|K|}$, and $k=\operatorname{sgn}K$. After dropping the tildes, the conventional normalised form is</p>
+<p>\[\boxed{ds^2=-dt^2+a(t)^2\left[\frac{dr^2}{1-kr^2}+r^2d\Omega_2^2\right],\qquad k\in\{-1,0,+1\}.}\]</p>
+<p>The values $k=-1,0,+1$ describe negative, zero, and positive spatial curvature, respectively; the flat case already has $K=k=0$. For positive curvature, $r=S_K(\chi)$ turns around at the equator and does not give a single radial chart across it. The geodesic coordinate $\chi$ avoids that particular coordinate singularity.</p>
+    <aside class="blog-footnotes" role="doc-endnotes" aria-label="Footnotes"><ol><li id="fn-1">A foliation decomposes a manifold into lower-dimensional submanifolds called leaves. The leaves do not intersect and together cover the manifold. <a href="#fnref-1" role="doc-backlink" aria-label="Back to footnote 1 reference">↩</a></li><li id="fn-2">An isometry is a diffeomorphism $\phi:M\to M$ satisfying $\phi^*g=g$. <a href="#fnref-2" role="doc-backlink" aria-label="Back to footnote 2 reference">↩</a></li></ol></aside>
+  </article>
+  <hr class="ornament-rule">
+  <p class="blog-back"><a href="../blog.html">← Back to all entries</a></p>
+</main>
+<footer class="footer">
+  <span>© 2026 Yucheng (Luca) Jin</span>
+  <span>
+    <a href=".././">Home</a> ·
+    <a href="../notes.html">Notes</a> ·
+    <a href="../blog.html">Blog</a> ·
+    <a href="mailto:luca.jin@outlook.com">Email</a>
+  </span>
+</footer>
+
+</body>
+</html>
