@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Monopole | Yucheng (Luca) Jin</title>
+<meta name="description" content="Magnetic monopoles in differential-form language: local gauge potentials, a global non-exact field strength, and Dirac quantisation from U(1) transition functions.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Yucheng (Luca) Jin">
+<link rel="canonical" href="https://luca-yucheng-jin.github.io/luca-physics-site/blog/magnetic-monopole.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luca-yucheng-jin.github.io/luca-physics-site/blog/magnetic-monopole.html">
+<meta property="og:site_name" content="Luca Jin Physics">
+<meta property="og:title" content="Magnetic Monopole | Yucheng (Luca) Jin">
+<meta property="og:description" content="Magnetic monopoles in differential-form language: local gauge potentials, a global non-exact field strength, and Dirac quantisation from U(1) transition functions.">
+<meta property="og:image" content="https://luca-yucheng-jin.github.io/luca-physics-site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Magnetic Monopole | Yucheng (Luca) Jin">
+<meta name="twitter:description" content="Magnetic monopoles in differential-form language: local gauge potentials, a global non-exact field strength, and Dirac quantisation from U(1) transition functions.">
+<meta name="twitter:image" content="https://luca-yucheng-jin.github.io/luca-physics-site/og.png">
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+<link rel="stylesheet" href="../styles.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Magnetic Monopole","description":"Magnetic monopoles in differential-form language: local gauge potentials, a global non-exact field strength, and Dirac quantisation from U(1) transition functions.","datePublished":"2026-11-28","url":"https://luca-yucheng-jin.github.io/luca-physics-site/blog/magnetic-monopole.html","author":{"@type":"Person","@id":"https://luca-yucheng-jin.github.io/luca-physics-site/#person","name":"Yucheng (Luca) Jin"},"isPartOf":{"@type":"Blog","url":"https://luca-yucheng-jin.github.io/luca-physics-site/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Blog","item":"https://luca-yucheng-jin.github.io/luca-physics-site/blog.html"},{"@type":"ListItem","position":2,"name":"Magnetic Monopole","item":"https://luca-yucheng-jin.github.io/luca-physics-site/blog/magnetic-monopole.html"}]}]}</script>
+
+<script src="../assets/theme.js"></script>
+<script src="../assets/font-size.js"></script>
+<script src="../assets/mathjax-config.js"></script>
+<script src="../assets/blog-math.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../assets/blog.css">
+</head>
+<body class="blog-page">
+<header class="topbar">
+  <a href=".././" class="topbar__brand">Luca Jin <small>Physics · Imperial</small></a>
+  <nav class="topbar__nav" aria-label="Primary navigation">
+    <a href=".././">Home</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../blog.html" class="is-active" aria-current="page">Blog</a>
+    <a href="mailto:luca.jin@outlook.com">Contact</a>
+    <button class="font-toggle" type="button" data-font-size="dec" aria-label="Decrease font size" title="Decrease font size">A<span class="font-toggle__small">−</span></button>
+    <button class="font-toggle" type="button" data-font-size="inc" aria-label="Increase font size" title="Increase font size">A<span class="font-toggle__large">+</span></button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </nav>
+</header><main class="note">
+  <div class="note__breadcrumb"><a href="../blog.html">Blog</a></div>
+  <h1 class="note__title">Magnetic Monopole</h1>
+  <p class="note__subtitle"><time datetime="2026-11-28">28 November 2026</time></p>
+  <article class="note__body">
+    <p>Let’s discuss magnetic monopoles using the language of differential forms. Consider Maxwell theory on a spacetime manifold $M$, with vacuum equations</p>
+<p>\[dF=0,\qquad d\star F=0.\]</p>
+<p>By the Poincaré lemma, a closed field strength can locally be written as $F=dA$ on a contractible open subset $U\subset M$, with $F\in\Omega^2(U)$ and $A\in\Omega^1(U)$. However, a single potential $A$ need not exist globally.</p>
+<p>Suppose a hypothetical magnetic monopole remains at the spatial origin for all time in Minkowski spacetime. We remove its worldline, so the spacetime on which we impose the vacuum equations is</p>
+<p>\[M=\mathbb R^{1,3}\setminus\{(t,\mathbf 0):t\in\mathbb R\}\simeq\mathbb R\times(\mathbb R^3\setminus\{0\}).\]</p>
+<p>This manifold is not contractible. The Poincaré lemma still applies locally, but it does not imply that every closed two-form on $M$ is globally exact. On a constant-time slice we have $\mathbb R^{*3}=\mathbb R^3\setminus\{0\}$. A static, spherically symmetric magnetic monopole has the spatial field strength</p>
+<p>\[F=g\sin\theta\,d\theta\wedge d\phi.\]</p>
+<p>Although spherical coordinates are singular at the poles, this expression defines a smooth global two-form on the punctured space. For example, in Cartesian coordinates it is</p>
+<p>\[F=\frac{g}{r^3}\left(x\,dy\wedge dz+y\,dz\wedge dx+z\,dx\wedge dy\right),\qquad r=\sqrt{x^2+y^2+z^2}&gt;0.\]</p>
+<p>For $g\ne0$, the form is closed but not globally exact. Its flux through any sphere surrounding the origin is</p>
+<p>\[\int_{S^2}F=4\pi g.\]</p>
+<p>If a smooth global one-form $A$ existed with $F=dA$, Stokes’s theorem on the closed surface $S^2$ would instead give $\int_{S^2}dA=0$. Thus the nonzero flux is the obstruction to a single global potential.</p>
+<p>We can nevertheless construct local potentials. Let $U_N$ be the angular patch excluding the south pole and $U_S$ the patch excluding the north pole, extended along the radial and time directions. On these patches, choose</p>
+<p>\[A_N=g(1-\cos\theta)d\phi,\qquad A_S=-g(1+\cos\theta)d\phi.\]</p>
+<p>Each potential is smooth on its own patch, and both satisfy $dA_N=dA_S=F$. On the overlap,</p>
+<p>\[A_N=A_S+2g\,d\phi=A_S+d\lambda,\qquad \lambda=2g\phi,\]</p>
+<p>where $\lambda$ is a locally chosen real function. Its angular expression is not single-valued on the whole overlap, but the potentials need only be related by a well-defined gauge transition function.</p>
+<p>Now assume that the local potentials describe a connection on a principal $U(1)$ bundle. In units $\hbar=1$, choose the charge normalisation $e$ so that a gauge transformation is written as</p>
+<p>\[A\longmapsto A+(ie)^{-1}h^{-1}dh,\qquad h=e^{ie\lambda}.\]</p>
+<p>Here $e$ fixes the normalisation of the gauge potential and can be identified with an elementary electric charge when charged matter is included. The transition function on the overlap is</p>
+<p>\[h_{NS}(\phi)=e^{2ieg\phi}.\]</p>
+<p>We require $h_{NS}$ to be single-valued as $\phi\mapsto\phi+2\pi$. Hence,</p>
+<p>\[e^{4\pi ieg}=1\qquad\Longleftrightarrow\qquad\boxed{2eg\in\mathbb Z.}\]</p>
+<p>This is the Dirac quantisation condition in the convention $\int_{S^2}F=4\pi g$. Equivalently, the first Chern number is</p>
+<p>\[n=\frac{e}{2\pi}\int_{S^2}F=2eg\in\mathbb Z.\]</p>
+<p>The derivation does not require quantising a particle or the electromagnetic field. The integer comes from the winding of the compact $U(1)$ transition function, so the same integrality condition already applies to a classical $U(1)$ connection with this normalisation. The differential equations for a real two-form $F$ alone allow arbitrary real $g$; the quantisation follows when we additionally require the local potentials to fit together as a $U(1)$ connection.</p>
+    
+  </article>
+  <hr class="ornament-rule">
+  <p class="blog-back"><a href="../blog.html">← Back to all entries</a></p>
+</main>
+<footer class="footer">
+  <span>© 2026 Yucheng (Luca) Jin</span>
+  <span>
+    <a href=".././">Home</a> ·
+    <a href="../notes.html">Notes</a> ·
+    <a href="../blog.html">Blog</a> ·
+    <a href="mailto:luca.jin@outlook.com">Email</a>
+  </span>
+</footer>
+
+</body>
+</html>
